@@ -43,6 +43,44 @@ Stop Simulation: Click the “Stop Simulation” button to end the test.
 Save Circuit: Click “Save” to store your design and code for future use or presentation.
 
 ## Code:
+```cpp
+int trig = 9;
+int echo = 10;
+
+long duration;
+int distance;
+
+void setup() {
+  pinMode(trig, OUTPUT);
+  pinMode(echo, INPUT);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(trig, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trig, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trig, LOW);
+
+  duration = pulseIn(echo, HIGH);
+
+  distance = duration * 0.034 / 2;
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  delay(500);
+}
+```
 ## Output:
+<img width="555" height="454" alt="image" src="https://github.com/user-attachments/assets/5cd3814d-ab43-462e-bd71-24e6f85cd286" />
+<img width="726" height="590" alt="image" src="https://github.com/user-attachments/assets/c46e1abb-d8b7-4943-8b7a-96abdfa302cc" />
+
+
+
 ## Result:
 The simulation successfully measured the distance between the ultrasonic sensor HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
